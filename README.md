@@ -55,5 +55,6 @@ OpenCode (`opencode.json`):
 | `of1-search` | Brand voice, suggestion chips, 15 search templates, the `of1` block and the `/of1` page |
 | `of1-generative` | Generative hero and CTA on a demo page (a copy by default) |
 | `of1-decision` | A decision block with fragments on the demo page |
+| `of1-qa` | Scores the answers to the suggestion chips: runs them in a browser (Playwright), checks them against the approved pages, reviews the screenshots and keeps a score history in `.of1/qa/` |
 
 Each step also runs alone and reports `done`, `skipped` or `failed`; re-runs keep what exists.

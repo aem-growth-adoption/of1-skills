@@ -27,7 +27,7 @@ OF1 now runs on <site name> in **<preview | live>**:
 <where to change things: GitHub blocks / DA pages / portal (Saved → Preview → Live)>
 
 ## What was done
-<one numbered line per step: register, index (<n> approved pages and why those), search (brand voice, <n> chips, <n> templates), generative, decision, delivery, checks — with done/skipped/failed>
+<one numbered line per step: register, index (<n> approved pages and why those), search (brand voice, <n> chips, <n> templates), generative, decision, delivery, checks, answer quality — with done/skipped/failed>
 
 ## See it as a visitor
 <?of1-region=us and the consent reload; how to try Search, the generative text, the decision (llm_app_ctx examples that change it); the drawer and &of1-debug=1; scripts need Accept: text/html>
@@ -39,6 +39,12 @@ OF1 now runs on <site name> in **<preview | live>**:
 - Chips and brand voice: in the portal, then Preview.
 - Approved pages: Search reads the **published** pages through Content AI, re-crawled nightly. A page changed in preview is not seen by Search until it is published and the next crawl ran.
 - The look of the search block: `blocks/of1/of1.css` tokens; lint must pass.
+
+## Answer quality
+<average score of the of1-qa round (1-5, average of the chips) and its date; "not scored" with the reason when the visual review was skipped>
+<per chip: label, score, top issue — the table from the of1-qa report>
+<top issues and levers, each labelled TEMPLATE / SITE / CONFIG / OF1, with who acts on it>
+<how to re-run: ask the agent to run the of1-skills `of1-qa` skill from the site repo (needs Playwright; scores are kept in `.of1/qa/scores.jsonl`, not committed); answers vary about ±0.2 on the average between runs, and page fixes show only after publish and the nightly Content AI crawl>
 
 ## Things that tripped us up
 <every `failed` or worked-around item of this run, one line each, with the fix or who owns it>
