@@ -26,7 +26,8 @@ description: Connect an existing Edge Delivery Services site to OF1 end to end: 
    - `check-page <proxy><demo page path>`: ok when `ok` is true (`generative` > 0 and a decision in `decisions`).
    - `get_pages_status` { site }: write the result to `status.json`, run `pages-ready @status.json`. It returns `{ ready, allReady, total, pending, failed }`; ready when `allReady` is true. `ready` is always a number (`0` with `reason: "no-pages"` when there are no pages). Stop waiting as soon as `pending` is empty: `failed` pages (`unusable`, `missing`, `off`, `removed`) are final, report them as `failed`. `reason: "index-off"` means the index is off: stop and report `failed` with that reason.
    After the time is up, report each check that is not ready (with `problems` or the `pending` paths) as `failed`, not as an error of the run.
-8. **Summary.** Print: the demo page URL (`<proxy><demo page path>?of1-region=us`), `<proxy>/of1`, `portalUrl` from `identity`, the delivery result (`ref`, `prUrl`), then every item as `created`, `skipped` or `failed`: registration, pages, brand voice, chips, templates, of1 block, `/of1`, demo page, hero, CTA, decision, delivery, each check.
+8. **Handoff guide.** Write `docs/of1-integration.md` in the site repo as described in `handoff.md` next to this file, from this run's reports and checks. If `.hlxignore` does not already exclude it, add a line `docs/` (every committed file is served otherwise). Then `deliver --mode <code-delivery> --message "Add OF1 handoff guide" -- docs/of1-integration.md .hlxignore` (same `--branch` as step 5). Report `created` with its path, or `failed` with the `reason`.
+9. **Summary.** Print: the demo page URL (`<proxy><demo page path>?of1-region=us`), `<proxy>/of1`, `portalUrl` from `identity`, the delivery result (`ref`, `prUrl`), the handoff guide path, then every item as `created`, `skipped` or `failed`: registration, pages, brand voice, chips, templates, of1 block, `/of1`, demo page, hero, CTA, decision, delivery, each check, handoff guide.
 
 ## Questions and defaults
 
@@ -53,4 +54,4 @@ description: Connect an existing Edge Delivery Services site to OF1 end to end: 
 
 ## Report
 
-The summary of step 8. Never publish to live unless the person said yes in step 6.
+The summary of step 9. Never publish to live unless the person said yes in step 6.
