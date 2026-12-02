@@ -4,8 +4,8 @@ Claude Code plugin that connects an **existing** Adobe EDS site to OF1. Entry sk
 
 ## Layout
 
-- `skills/<name>/SKILL.md`: one skill each (`of1-integrate`, `of1-register`, `of1-index`, `of1-search`, `of1-generative`, `of1-decision`); extra reference files sit next to it.
-- `lib/`: the CLI (`lib/cli.mjs`) and helpers, with tests next to the code; `lib/templates/`: template tools; `lib/target.mjs`: the target switch.
+- `skills/<name>/SKILL.md`: one skill each (`of1-integrate`, `of1-register`, `of1-index`, `of1-search`, `of1-generative`, `of1-decision`, `of1-qa`); extra reference files sit next to it.
+- `lib/`: the CLI (`lib/cli.mjs`) and helpers, with tests next to the code; `lib/templates/`: template tools; `lib/qa/`: answer-quality tools (Playwright, a devDependency, only for `run.mjs`); `lib/target.mjs`: the target switch.
 - `assets/blocks/`: the `of1` and `decision` blocks installed into a site.
 
 ## Commands

@@ -2,6 +2,9 @@
 
 ## 1.0.0-next
 
+- **New skill `of1-qa`: answer quality of Generative Search.** Asks every suggestion chip on `/of1` through Playwright (`lib/qa/run.mjs`, 2 runs, full-page and downscaled screenshots, the answer's blocks, links, images, label/value facts, cards, follow-ups, template and slot resolution), builds the truth from the approved pages' `.plain.html` (`lib/qa/truth.mjs`), reports automatic findings (`lib/qa/check.mjs`: dropped blocks, broken or repeated images, text-only cards, a page repeated across blocks, facts that differ from the page, "under $N" misses), has one subagent review the screenshots (`lib/qa/review.md`) and appends the scores to `.of1/qa/scores.jsonl` (`lib/qa/scores.mjs`). Playwright is a devDependency; `run.mjs` exits 2 with the install command when it is missing.
+- `of1-integrate` runs one `of1-qa` round after the checks (step 8; handoff guide and summary are now steps 9 and 10), and the handoff guide has an "Answer quality" section.
+
 - **Rewrite.** The plugin is now six skills: `of1-integrate` (entry), `of1-register`, `of1-index`, `of1-search`, `of1-generative`, `of1-decision`. The portal is reached through MCP tools only; DA and preview through their admin APIs; code is delivered to `main`, a branch or a pull request (`code-delivery`).
 - **Removed:** the skills `of1-integration`, `of1-check-dependencies`, `of1-extract-design`, `of1-build-templates`, `of1-style-generative-block`, `of1-extract-brand-voice`, `of1-extract-content`, `of1-build-quick-suggestions`, `of1-build-cta-template`, `of1-migrate`, `of1-publish`; `docs/contract.md` and the baseline tooling. Nothing reads or writes `/of1/config/*` in DA any more.
 - Inputs: `OF1_AUTONOMOUS`/`autonomous`, `OF1_PORTAL_TOKEN`, `DA_TOKEN`, `pages`, `page-mode`, `code-delivery`.
