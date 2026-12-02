@@ -19,3 +19,6 @@ __pycache__/
 .claude/worktrees/
 
 .worktrees/
+
+# npm dependencies (playwright for of1-qa)
+node_modules/
